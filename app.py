@@ -13,7 +13,7 @@ st.set_page_config(page_title="Maven Roasters — Sales Dashboard",
 # ---------- Utility functions ----------
 @st.cache_data
 def load_data(path="data/maven_sales.xlsx"):
-    df = pd.read_excel(path, parse_dates=["transaction_date"])
+    df = pd.read_csv(path, parse_dates=["transaction_date"])
     # Ensure transaction_time is parsed to time/hour
     try:
         df["transaction_time"] = pd.to_datetime(df["transaction_time"], format="%H:%M:%S").dt.time
